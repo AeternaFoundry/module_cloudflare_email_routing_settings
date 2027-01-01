@@ -26,6 +26,10 @@ output "email_routing_settings_status" {
   description = "Map of status values across all email_routing_settings, keyed the same as var.email_routing_settings except keys with no status are omitted"
   value       = { for k, v in cloudflare_email_routing_settings.email_routing_settings : k => v.status if v.status != null && length(v.status) > 0 }
 }
+output "email_routing_settings_support_subaddress" {
+  description = "Map of support_subaddress values across all email_routing_settings, keyed the same as var.email_routing_settings except keys with no support_subaddress are omitted"
+  value       = { for k, v in cloudflare_email_routing_settings.email_routing_settings : k => v.support_subaddress if v.support_subaddress != null }
+}
 output "email_routing_settings_tag" {
   description = "Map of tag values across all email_routing_settings, keyed the same as var.email_routing_settings except keys with no tag are omitted"
   value       = { for k, v in cloudflare_email_routing_settings.email_routing_settings : k => v.tag if v.tag != null && length(v.tag) > 0 }
